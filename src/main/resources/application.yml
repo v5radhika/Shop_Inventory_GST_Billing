@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: shop-inventory-gst-billing
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/shop}
+    username: ${DB_USER:shop}
+    password: ${DB_PASSWORD:shop}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+jwt:
+  secret: ${JWT_SECRET:change-this-secret-in-production-use-at-least-32-characters}
+  expiration-minutes: 120
+
+shop:
+  name: ${SHOP_NAME:Sample General Store}
+  gstin: ${SHOP_GSTIN:29ABCDE1234F1Z5}
+  address: ${SHOP_ADDRESS:12 Main Road, Bengaluru, Karnataka}
+  timezone: Asia/Kolkata
+
+owner:
+  email: ${OWNER_EMAIL:owner@shop.local}
+  password: ${OWNER_PASSWORD:Owner@12345}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

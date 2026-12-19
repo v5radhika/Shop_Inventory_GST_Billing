@@ -21,7 +21,11 @@ class JwtServiceTest {
     void tamperedTokenIsRejected() {
         JwtService jwt = new JwtService(SECRET, 60);
         String token = jwt.generateToken("a@b.com", "OWNER");
-        assertThrows(JwtException.class, () -> jwt.extractEmail(token + "x"));
+        String[] parts = token.split("\\.");
+        char[] payload = parts[1].toCharArray();
+        payload[0] = payload[0] == 'a' ? 'b' : 'a';
+        String tampered = parts[0] + "." + new String(payload) + "." + parts[2];
+        assertThrows(JwtException.class, () -> jwt.extractEmail(tampered));
     }
 
     @Test
